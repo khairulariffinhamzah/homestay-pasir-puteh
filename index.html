@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rumah Sewa Pasir Puteh | 3 Bilik, Parking 5 Kereta — RM200/malam</title>
+  <meta name="description" content="Homestay selesa di Pasir Puteh, Kelantan. 3 bilik tidur, 2 bilik air, parking 5 kereta, hanya 3km dari Bandar Baru Pasir Puteh. RM200 satu malam." />
+  <style>
+    :root {
+      --hijau: #0f6b5c;
+      --hijau-gelap: #08483e;
+      --emas: #d9a24a;
+      --krim: #f7f3ea;
+      --teks: #26332f;
+      --kelabu: #6b7a75;
+      --putih: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--teks);
+      background: var(--putih);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1120px, 92%); margin: auto; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 14px rgba(0,0,0,.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 12px; }
+    .logo { font-weight: 800; font-size: 1.15rem; color: var(--hijau); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .logo span { color: var(--emas); }
+    .nav-links { display: flex; gap: 24px; font-size: .94rem; }
+    .nav-links a:hover { color: var(--hijau); }
+    .btn {
+      display: inline-block; background: var(--hijau); color: #fff;
+      padding: 12px 22px; border-radius: 10px; font-weight: 700;
+      transition: .2s; border: none; cursor: pointer; font-size: .95rem;
+    }
+    .btn:hover { background: var(--hijau-gelap); transform: translateY(-2px); }
+    .btn-emas { background: var(--emas); color: #2b1f08; }
+    .btn-emas:hover { background: #c28f38; }
+    .btn-wa { background: #25d366; color: #06371c; }
+    .btn-wa:hover { background: #1ebe5d; }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 1.5rem; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(8,72,62,.94), rgba(15,107,92,.82)),
+        url("https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=80") center/cover;
+      color: #fff; padding: 100px 0 110px; text-align: center;
+    }
+    .badge {
+      display: inline-block; background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.35);
+      padding: 7px 16px; border-radius: 99px; font-size: .85rem; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero h1 span { color: var(--emas); }
+    .hero p { max-width: 680px; margin: 0 auto 28px; font-size: 1.08rem; color: #e8f3f0; }
+    .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .harga {
+      margin-top: 34px; display: inline-flex; align-items: baseline; gap: 8px;
+      background: #fff; color: var(--hijau); padding: 12px 26px; border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    }
+    .harga strong { font-size: 2rem; }
+    .harga small { color: var(--kelabu); font-size: .9rem; }
+
+    /* Fakta cepat */
+    .fakta { background: var(--krim); padding: 0 0 50px; }
+    .fakta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 16px; transform: translateY(-40px);
+    }
+    .fakta-kotak {
+      background: #fff; padding: 22px 18px; border-radius: 14px; text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,.07);
+    }
+    .fakta-kotak .ico { font-size: 2rem; }
+    .fakta-kotak b { display: block; font-size: 1.35rem; color: var(--hijau); margin: 6px 0 2px; }
+    .fakta-kotak small { color: var(--kelabu); }
+
+    /* Seksyen umum */
+    section { padding: 80px 0; }
+    .label { color: var(--emas); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .8rem; }
+    h2.judul { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin: 8px 0 14px; color: var(--hijau-gelap); }
+    .sub { color: var(--kelabu); max-width: 650px; }
+
+    .tentang { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .tentang img { border-radius: 18px; height: 420px; object-fit: cover; width: 100%; }
+    .senarai { list-style: none; margin-top: 22px; }
+    .senarai li { padding: 8px 0 8px 30px; position: relative; }
+    .senarai li::before { content: "✅"; position: absolute; left: 0; }
+
+    /* Kemudahan */
+    .kemudahan-bg { background: var(--krim); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 20px; margin-top: 36px; }
+    .kad { background: #fff; padding: 28px; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.05); }
+    .kad .ico { font-size: 2.2rem; }
+    .kad h3 { margin: 12px 0 6px; color: var(--hijau-gelap); }
+    .kad p { color: var(--kelabu); font-size: .94rem; }
+
+    /* Galeri */
+    .galeri { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 34px; }
+    .galeri img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; transition: .3s; }
+    .galeri img:hover { transform: scale(1.03); }
+
+    /* Lokasi + check in */
+    .dua { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .peta {
+      background: linear-gradient(135deg, var(--hijau), var(--hijau-gelap));
+      color: #fff; border-radius: 18px; padding: 34px; margin-top: 24px;
+    }
+    .peta h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .peta p { color: #dceeea; margin-bottom: 18px; }
+    .info-masa { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+    .masa-kotak { flex: 1; min-width: 180px; background: var(--krim); border-radius: 14px; padding: 22px; }
+    .masa-kotak .ico { font-size: 1.8rem; }
+    .masa-kotak b { display: block; color: var(--hijau); font-size: 1.25rem; margin-top: 6px; }
+
+    /* Tempahan */
+    .tempah { background: var(--hijau-gelap); color: #fff; text-align: center; }
+    .tempah .label { color: var(--emas); }
+    .tempah h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 12px; }
+    .tempah p { color: #d3e8e3; max-width: 600px; margin: 0 auto 28px; }
+    .borang { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 720px; margin: auto; }
+    .borang input {
+      padding: 14px 16px; border-radius: 10px; border: 0; flex: 1; min-width: 180px; font-size: .95rem;
+    }
+    .nota { margin-top: 16px; font-size: .85rem; color: #bcd8d2; }
+
+    /* FAQ */
+    .faq-item { border-bottom: 1px solid #e5e9e7; padding: 18px 0; }
+    .faq-item b { color: var(--hijau-gelap); }
+    .faq-item p { color: var(--kelabu); margin-top: 6px; font-size: .95rem; }
+
+    footer { background: #062f29; color: #cfe3df; padding: 40px 0 24px; text-align: center; }
+    footer .logo { justify-content: center; color: #fff; margin-bottom: 10px; }
+    footer p { font-size: .9rem; }
+    .wa-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 30;
+      width: 56px; height: 56px; border-radius: 50%; background: #25d366;
+      display: grid; place-items: center; font-size: 1.6rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+
+    @media(max-width: 780px) {
+      .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0;
+        background: #fff; flex-direction: column; padding: 18px 5%; gap: 14px; }
+      .nav-links.tampil { display: flex; }
+      .menu-toggle { display: block; }
+      .tentang, .dua { grid-template-columns: 1fr; }
+      .tentang img { height: 300px; }
+      .galeri { grid-template-columns: 1fr 1fr; }
+      .galeri img { height: 160px; }
+      .nav .btn-wa { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">🏠 RumahSewa<span>PP</span></div>
+    <nav class="nav-links" id="nav">
+      <a href="#tentang">Tentang</a>
+      <a href="#kemudahan">Kemudahan</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#lokasi">Lokasi</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="https://wa.me/601234567890?text=Assalamualaikum%2C%20saya%20nak%20tempah%20rumah%20sewa%20Pasir%20Puteh" class="btn btn-wa">📞 Tempah Sekarang</a>
+    <button class="menu-toggle" onclick="document.getElementById('nav').classList.toggle('tampil')">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="badge">📍 Pasir Puteh, Kelantan Darul Naim</div>
+    <h1>Rumah Sewa Selesa <span>Dekat Bandar</span></h1>
+    <p>3 bilik tidur, 2 bilik air, parking untuk 5 kereta — hanya 3km dari Bandar Baru Pasir Puteh. Sesuai untuk keluarga, kumpulan dan percutian hujung minggu.</p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/601234567890?text=Assalamualaikum%2C%20saya%20nak%20tempah%20rumah%20sewa%20Pasir%20Puteh" class="btn btn-wa">💬 Tempah via WhatsApp</a>
+      <a href="#galeri" class="btn btn-emas">Lihat Galeri 📸</a>
+    </div>
+    <div class="harga"><strong>RM200</strong><small>/ satu malam</small></div>
+  </div>
+</section>
+
+<div class="fakta">
+  <div class="container fakta-grid">
+    <div class="fakta-kotak"><div class="ico">🛏️</div><b>3 Bilik</b><small>Tidur selesa</small></div>
+    <div class="fakta-kotak"><div class="ico">🚿</div><b>2 Bilik Air</b><small>Bersih & selesa</small></div>
+    <div class="fakta-kotak"><div class="ico">🚗</div><b>5 Kereta</b><small>Parking luas</small></div>
+    <div class="fakta-kotak"><div class="ico">📍</div><b>3 km</b><small>Dari bandar</small></div>
+  </div>
+</div>
+
+<section id="tentang">
+  <div class="container tentang">
+    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80" alt="Ruang tamu rumah sewa" />
+    <div>
+      <div class="label">Selamat Datang</div>
+      <h2 class="judul">Rumah Second Home Anda di Pasir Puteh</h2>
+      <p class="sub">Rumah yang luas, bersih dan tenang untuk anda berehat sekeluarga. Lokasi strategik — dekat dengan Bandar Baru Pasir Puteh untuk makan, beli barang dan urusan, tapi masih ada ruang dan privasi sendiri.</p>
+      <ul class="senarai">
+        <li>3 bilik tidur sesuai untuk keluarga atau kumpulan kecil</li>
+        <li>2 bilik air — tidak perlu beratur panjang</li>
+        <li>Ruang parking muat sehingga 5 buah kereta</li>
+        <li>Hanya 3km dari pusat Bandar Baru Pasir Puteh</li>
+        <li>Harga berpatutan: RM200 untuk satu malam</li>
+      </ul>
+      <a href="#tempah" class="btn" style="margin-top:20px">Tempah Sekarang →</a>
+    </div>
+  </div>
+</section>
+
+<section id="kemudahan" class="kemudahan-bg">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="label">Apa Yang Ada</div>
+      <h2 class="judul">Kemudahan Rumah</h2>
+      <p class="sub" style="margin:auto">Semua yang anda perlukan untuk penginapan yang selesa.</p>
+    </div>
+    <div class="grid-3">
+      <div class="kad"><div class="ico">🛏️</div><h3>3 Bilik Tidur</h3><p>Ruang tidur luas dengan katil dan almari. Boleh memuatkan beberapa orang dengan selesa.</p></div>
+      <div class="kad"><div class="ico">🚿</div><h3>2 Bilik Air</h3><p>Air panas, tandas bersih dan ruang mandi yang selesa untuk semua penghuni.</p></div>
+      <div class="kad"><div class="ico">🚗</div><h3>Parking 5 Kereta</h3><p>Kawasan parking luas — tidak perlu risau tentang tempat letak kereta lagi.</p></div>
+      <div class="kad"><div class="ico">🍳</div><h3>Dapur & Ruang Makan</h3><p>Masak sendiri atau makan sekeluarga dalam ruang yang lapang.</p></div>
+      <div class="kad"><div class="ico">📺</div><h3>Ruang Tamu</h3><p>Tempat berehat, bergambar dan berbual selepas seharian di luar.</p></div>
+      <div class="kad"><div class="ico">🕌</div><h3>Kawasan Sekitar</h3><p>Dekat masjid, kedai makan dan pasar — mudah untuk urusan harian anda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="galeri">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="label">Gambar Rumah</div>
+      <h2 class="judul">Galeri</h2>
+      <p class="sub" style="margin:auto">Gambar ilustrasi — gantikan dengan foto sebenar rumah anda.</p>
+    </div>
+    <div class="galeri">
+      <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Ruang tamu" />
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" alt="Bilik tidur" />
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Dapur" />
+      <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=80" alt="Bilik air" />
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Bahagian luar rumah" />
+      <img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=800&q=80" alt="Kawasan parking" />
+    </div>
+  </div>
+</section>
+
+<section id="lokasi" class="kemudahan-bg">
+  <div class="container dua">
+    <div>
+      <div class="label">Lokasi</div>
+      <h2 class="judul">Dekat dengan Bandar,<br />Rasa Macam Kampung</h2>
+      <p class="sub">Lokasi di Pasir Puteh, Kelantan. Jarak hanya <b>3km dari Bandar Baru Pasir Puteh</b> — kira-kira 5 minit perjalanan dengan kereta. Sesuai untuk yang mahu akses mudah ke kedai, pasar dan masjid, tapi masih mahu berehat dalam rumah yang tenang.</p>
+      <div class="peta">
+        <h3>📍 Bandar Baru Pasir Puteh</h3>
+        <p>Rumah sewa ini hanya 3km dari pusat bandar. Mudah dijumpai dan sesuai untuk check-in lewat.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Bandar+Baru+Pasir+Puteh+Kelantan" target="_blank" class="btn btn-emas">Buka dalam Google Maps 🗺️</a>
+      </div>
+    </div>
+    <div>
+      <div class="label">Masa</div>
+      <h2 class="judul">Check-in & Check-out</h2>
+      <div class="info-masa">
+        <div class="masa-kotak"><div class="ico">🔑</div><b>Check-in 3:00 PM</b><small>Boleh check-in selepas jam 3 petang.</small></div>
+        <div class="masa-kotak"><div class="ico">🧳</div><b>Check-out 12:00 PM</b><small>Sila kosongkan rumah sebelum tengah hari.</small></div>
+      </div>
+      <p class="sub" style="margin-top:20px">Perlukan check-in awal atau check-out lewat? Hubungi kami melalui WhatsApp — kami cuba sediakan yang terbaik 🙏</p>
+      <a href="https://wa.me/601234567890?text=Assalamualaikum%2C%20saya%20nak%20tanya%20check-in%20Rumah%20Sewa%20Pasir%20Puteh" class="btn" style="margin-top:18px">Tanya Tentang Masa ⏰</a>
+    </div>
+  </div>
+</section>
+
+<section id="tempah" class="tempah">
+  <div class="container">
+    <div class="label">Tempahan</div>
+    <h2>Tempah Rumah Anda Hari Ini</h2>
+    <p>Harga hanya <b style="color:var(--emas)">RM200 / malam</b>. Isi tarikh di bawah, kami akan balas melalui WhatsApp dengan pengesahan.</p>
+    <form class="borang" id="borangTempah" onsubmit="hantarWa(event)">
+      <input type="text" id="nama" placeholder="Nama anda" required />
+      <input type="date" id="tarikh" required />
+      <input type="number" id="malam" placeholder="Bilangan malam" min="1" value="1" required />
+      <button type="submit" class="btn btn-wa">📨 Hantar Tempahan</button>
+    </form>
+    <div class="nota">Atau terus WhatsApp kami untuk pertanyaan & tempahan.</div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container" style="max-width:800px">
+    <div style="text-align:center">
+      <div class="label">Soalan Lazim</div>
+      <h2 class="judul">FAQ</h2>
+    </div>
+    <div class="faq-item"><b>Berapa harga sewa satu malam?</b><p>RM200 untuk satu malam.</p></div>
+    <div class="faq-item"><b>Berapa bilik tidur dan bilik air?</b><p>Rumah ada 3 bilik tidur dan 2 bilik air.</p></div>
+    <div class="faq-item"><b>Boleh park berapa banyak kereta?</b><p>Kawasan parking boleh memuatkan sehingga 5 buah kereta.</p></div>
+    <div class="faq-item"><b>Jauh ke dari Bandar Baru Pasir Puteh?</b><p>Hanya 3km — lebih kurang 5 minit dengan kereta.</p></div>
+    <div class="faq-item"><b>Pukul berapa check-in dan check-out?</b><p>Check-in pukul 3:00 petang, check-out pukul 12:00 tengah hari.</p></div>
+    <div class="faq-item"><b>Bagaimana cara tempah?</b><p>Tekan butang WhatsApp atau isi borang di atas — kami akan balas segera.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo">🏠 RumahSewa<span>PP</span></div>
+    <p>Rumah sewa selesa di Pasir Puteh, Kelantan · 3 bilik · 2 bilik air · Parking 5 kereta · RM200/malam</p>
+    <p style="margin-top:8px;font-size:.8rem">© 2026 RumahSewa Pasir Puteh. Hak cipta terpelihara.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/601234567890" class="wa-float" aria-label="WhatsApp">💬</a>
+
+<script>
+  function hantarWa(e) {
+    e.preventDefault();
+    const nama = document.getElementById('nama').value;
+    const tarikh = document.getElementById('tarikh').value;
+    const malam = document.getElementById('malam').value;
+    const mesej = `Assalamualaikum, saya ${nama} nak tempah Rumah Sewa Pasir Puteh.%0ATarikh: ${tarikh}%0ABilangan malam: ${malam}%0AHarga: RM${200 * malam}`;
+    window.open('https://wa.me/601234567890?text=' + mesej, '_blank');
+  }
+</script>
+</body>
+</html>
